@@ -1,0 +1,182 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+	 
+  </PropertyGroup>
+	<PropertyGroup>
+		<SignAssembly>False</SignAssembly>
+		<AssemblyOriginatorKeyFile>C:\TestCert.pfx</AssemblyOriginatorKeyFile>
+		
+	</PropertyGroup>
+	<ItemGroup>
+		<None Remove="Assets\microphone.png" />
+		<None Remove="CancelF.png" />
+		<None Remove="cross.png" />
+		<None Remove="delete.png" />
+		<None Remove="delete1.png" />
+		<None Remove="deleteF.png" />
+		<None Remove="delete_2.png" />
+		<None Remove="download.png" />
+		<None Remove="icon.ico" />
+		<None Remove="live-stream.png" />
+		<None Remove="logoh.png" />
+		<None Remove="microphone.png" />
+		<None Remove="pause.jpg" />
+		<None Remove="pause3.png" />
+		<None Remove="pauseF.png" />
+		<None Remove="play.png" />
+		<None Remove="playF.png" />
+		<None Remove="refreshF.png" />
+		<None Remove="reset.png" />
+		<None Remove="Resources\Images\microphone.png" />
+		<None Remove="scissors.png" />
+		<None Remove="stop.png" />
+		<None Remove="stop1.png" />
+		<None Remove="trash.png" />
+		<None Remove="uploadBlac.png" />
+		<None Remove="uploadBlac1.png" />
+		<None Remove="uploadBlack.png" />
+		<None Remove="uploadF.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="C:\MyCertificate.pfx">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
+	</ItemGroup>
+
+	
+
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.MixedReality.WebRTC" Version="2.0.2" />
+		<PackageReference Include="NAudio" Version="2.2.1" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="NLog" Version="5.3.4" />
+		<PackageReference Include="System.IO.Ports" Version="9.0.0" />
+		<PackageReference Include="WebSocketSharp-netstandard" Version="1.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="CancelF.png" />
+		<Resource Include="cross.png" />
+		<Resource Include="delete.png" />
+		<Resource Include="delete1.png" />
+		<Resource Include="deleteF.png" />
+		<Resource Include="delete_2.png" />
+		<Resource Include="download.png" />
+		<Resource Include="icon.ico" />
+		<Resource Include="live-stream.png" />
+		<Resource Include="logoh.png" />
+		<Resource Include="microphone.png" />
+		<Resource Include="pause.jpg" />
+		<Resource Include="pause3.png" />
+		<Resource Include="pauseF.png" />
+		<Resource Include="play.png" />
+		<Resource Include="playF.png" />
+		<Resource Include="refreshF.png" />
+		<Resource Include="reset.png" />
+		<Resource Include="Resources\Images\microphone.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="scissors.png" />
+		<Resource Include="stop.png" />
+		<Resource Include="stop1.png" />
+		<Resource Include="trash.png" />
+		<Resource Include="uploadBlac.png" />
+		<Resource Include="uploadBlac1.png" />
+		<Resource Include="uploadBlack.png" />
+		<Resource Include="uploadF.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Resources\Images\Background.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\bell.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\blackStar.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\download.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\eye_off.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\eye_on.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\fileUpload_blue.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\file_upload.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\Group 237484.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\Group237484.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\icon.ico">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\Login.jpg">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\logo-trct.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\logoh.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\LogoText.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\LogoText12.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\logotitle.ico">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\logotrct.ico">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\logout.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\reficon.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\refresh.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\reset.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\search.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\star.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\stop.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\stop1.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\Images\user.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

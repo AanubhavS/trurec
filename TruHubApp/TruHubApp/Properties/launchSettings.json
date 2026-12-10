@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "TruHubApp": {
+      "commandName": "Project",
+        //"commandLineArgs": "truerec://?UserId=55a32f56-d9d1-45cf-bf04-6dcd856b3851&UserName=Arnav&FolderId=100&FolderName=cal%201&FileId=766&FileName=TestFile&ScriptFileName=SampleTextFile%20%20(1)&Type=Record"
+    }
+  }
+}

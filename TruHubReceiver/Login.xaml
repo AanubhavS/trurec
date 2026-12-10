@@ -1,0 +1,126 @@
+﻿<Window x:Name="TruhubReceiver" x:Class="TruHubReceiver.Login"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="White"
+        Title="TruhubReceiver"
+        Icon="Resources/Images/icon.ico"
+        WindowState="Maximized">
+
+    <Window.Resources>
+        <Style x:Key="NoHoverButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="DodgerBlue"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="DodgerBlue"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="DodgerBlue"/>
+                    <Setter Property="BorderBrush" Value="DodgerBlue"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="DodgerBlue"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Loader Animation -->
+        <Storyboard x:Key="LoaderStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="SpinnerRotateTransform"
+                             Storyboard.TargetProperty="Angle"
+                             From="0" To="360" Duration="0:0:1"/>
+        </Storyboard>
+
+    </Window.Resources>
+
+    <Grid Background="Transparent">
+        <!-- Main Content Area -->
+        <Grid Margin="0,-8,0,8">
+            <Grid.Background>
+                <ImageBrush ImageSource="pack://application:,,,/TruHubReceiver;component/Resources/Images/Background.png" />
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Side: Login Controls -->
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="330">
+                <Image Source="pack://application:,,,/TruHubReceiver;component/Resources/Images/logoh.png" 
+                       Width="290" Height="100"/>
+                <TextBlock Text="Login" FontSize="36" FontWeight="Bold" Margin="0,0,0,20" 
+                           Foreground="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"/>
+                <TextBox Width="330" x:Name="txtEmail" TabIndex="0" GotFocus="txtEmail_GotFocus" LostFocus="txtEmail_LostFocus"  
+                         MouseEnter="txtEmail_MouseEnter" MouseLeave="txtEmail_MouseLeave" Padding="10,4,0,0" 
+                         Text="Username/Email here." Height="30" Margin="0,4,0,10" 
+                         Foreground="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" 
+                         Background="#FF303138" FontSize="14"/>
+                <Grid Width="330" Height="30" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Actual Password Box -->
+                    <PasswordBox x:Name="txtPassword" Background="#FF303138" 
+                 Foreground="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" 
+                 FontSize="14" Padding="10,4,40,0" Height="30" Width="330"/>
+
+                    <!-- Plain Text Password Box (Initially Hidden) -->
+                    <TextBox x:Name="txtPasswordText" GotFocus="txtPasswordText_GotFocus" TabIndex="1"  
+             LostFocus="txtPasswordText_LostFocus" Text="" 
+             Background="#FF303138" Foreground="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" 
+             FontSize="14" Padding="10,4,40,0" Width="330" Height="30" Visibility="Collapsed"/>
+
+                    <!-- Toggle Button (Eye Icon) Inside PasswordBox -->
+                    <Button x:Name="ToggleButton" Width="30" Height="30" Background="Transparent" Cursor="Hand" 
+            Style="{StaticResource NoHoverButtonStyle}" BorderBrush="Transparent" 
+            Click="ToggleButton_Click" HorizontalAlignment="Right" VerticalAlignment="Center"
+            Margin="0,0,5,0">
+                        <Image x:Name="ToggleImage" Width="20" Height="20" 
+               Source="pack://application:,,,/TruHubReceiver;component/Resources/Images/eye_off.png"/>
+                    </Button>
+                </Grid>
+
+                <Button Content="Login" Width="330" Height="40" TabIndex="2" Background="#0078D7"  
+                        Style="{StaticResource NoHoverButtonStyle}" Foreground="White" FontSize="16" 
+                        FontWeight="Bold" FontFamily="Arial Black" x:Name="btnLogin" 
+                        Click="Login_Click" Cursor="Hand"/>
+            </StackPanel>
+
+            <!-- Right Side: Image -->
+            <Grid Grid.Column="1">
+                <Image Source="pack://application:,,,/TruHubReceiver;component/Resources/Images/login_background.jpg"
+                       Stretch="Fill"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"/>
+            </Grid>
+            
+        </Grid>
+        <Grid x:Name="LoaderGrid" Background="Transparent" Visibility="Collapsed"
+  VerticalAlignment="Center" HorizontalAlignment="Center">
+    <Grid Width="100" Height="100">
+        <Grid.RenderTransform>
+            <RotateTransform x:Name="SpinnerRotateTransform" Angle="0" CenterX="50" CenterY="50"/>
+        </Grid.RenderTransform>
+        <Ellipse Width="100" Height="100" StrokeThickness="4" Stroke="#0e52b4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeDashArray="2, 3"/>
+        <Ellipse Width="100" Height="100" StrokeThickness="4" Stroke="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Grid>
+</Grid>
+    </Grid>
+</Window>

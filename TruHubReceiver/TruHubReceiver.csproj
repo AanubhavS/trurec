@@ -1,0 +1,79 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<UserSecretsId>ff9e6cdc-3942-4b0d-a9e3-eea7008148d9</UserSecretsId>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<DefaultItemExcludes>$(DefaultItemExcludes);TruHubReceiver.Business\**;TruHubReceiver.Common\**;TruHubReceiver.Model\**;TruHubReceiverApp\**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="images\login_background.jpg" />
+		<None Remove="Resources\Images\Background.png" />
+		<None Remove="Resources\Images\eye_off.png" />
+		<None Remove="Resources\Images\eye_on.png" />
+		<None Remove="Resources\Images\icon.ico" />
+		<None Remove="Resources\Images\live-stream.png" />
+		<None Remove="Resources\Images\login_background.jpg" />
+		<None Remove="Resources\Images\logoh.png" />
+		<None Remove="Resources\Images\logout.png" />
+		<None Remove="Resources\Images\user.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.1" />
+	  <PackageReference Include="Microsoft.MixedReality.WebRTC" Version="2.0.2" />
+	  <PackageReference Include="NAudio" Version="2.2.1" />
+	  <PackageReference Include="NLog" Version="5.4.0" />
+	  <PackageReference Include="System.IO.Ports" Version="9.0.4" />
+	  <PackageReference Include="WebSocketSharp-netstandard" Version="1.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="TruHubReceiver.Business\TruHubReceiver.Business.csproj" />
+		<ProjectReference Include="TruHubReceiver.Common\TruHubReceiver.Common.csproj" />
+	</ItemGroup>
+
+	
+	<ItemGroup>
+		<Resource Include="images\login_background.jpg">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\Background.png" />
+		<Resource Include="Resources\Images\eye_off.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\eye_on.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\icon.ico" />
+		<Resource Include="Resources\Images\live-stream.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\login_background.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\logoh.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\logout.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\Images\user.png" />
+	</ItemGroup>
+
+	
+	<ItemGroup>
+	  <Page Update="WinFormTrigger .xaml">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </Page>
+	</ItemGroup>
+
+</Project>

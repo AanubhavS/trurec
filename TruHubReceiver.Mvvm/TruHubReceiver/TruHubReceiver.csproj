@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<AssemblyName>TruHubReceiver</AssemblyName>
+		<RootNamespace>TruHubReceiver</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.MixedReality.WebRTC" Version="2.0.2" />
+		<PackageReference Include="NAudio" Version="2.2.1" />
+		<PackageReference Include="NLog" Version="5.4.0" />
+		<PackageReference Include="System.IO.Ports" Version="9.0.4" />
+		<PackageReference Include="WebSocketSharp-netstandard" Version="1.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\TruHubReceiver.Business\TruHubReceiver.Business.csproj" />
+		<ProjectReference Include="..\TruHubReceiver.Common\TruHubReceiver.Common.csproj" />
+		<ProjectReference Include="..\TruHubReceiver.Model\TruHubReceiver.Model.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Resources\Images\**" />
+		<Resource Include="Resources\Images\**" />
+	</ItemGroup>
+
+</Project>
